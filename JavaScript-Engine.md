@@ -3,7 +3,95 @@
 `op_js` is OPBrowser's original ECMAScript implementation. It does not embed V8,
 SpiderMonkey, JavaScriptCore, QuickJS or another JavaScript engine.
 
-## Current GC status (13 October 2026, G3 partial)
+## Page performance clock (15 October 2026)
+
+The original per-document VM exposes `window.performance.timeOrigin`
+(Unix epoch milliseconds) and `window.performance.now()` (elapsed
+monotonic milliseconds). The method rejects incorrect receivers and
+construction. A live DeviantArt recheck no longer reports the previously
+observed missing `performance` global, but still contains four script
+failures and incomplete rendering. Full Performance APIs and the
+interactive CPU/wall-time browser profiler remain open.
+
+## Current real-site blocker audit (15 October 2026)
+
+`Engine::active_script_diagnostics` exposes bounded, per-document
+initial JS failure types and script-skip reasons. Live compatibility
+runs categorize these findings rather than only adding up script
+failure totals. Google and Pikabu exposed missing bitwise operators;
+the original lexer/parser/VM now implement JS `&`, `|`, `^` and
+`~` with correct ToInt32/signed conversion and precedence. Those
+specific parse blockers no longer appear in the follow-up, but
+Google/Pikabu still have other JS errors and broken layouts.
+This is an implementation step, not a full-web compatibility claim.
+See [real-site priorities](https://github.com/Gerbesh/OPBrowser/blob/main/docs/REAL_WEB_BASELINE.md).
+
+## Real-world JS compatibility baseline (15 October 2026)
+
+The 20-site anonymous HTTPS test exercises original OPBrowser navigation,
+JS execution, DOM updates and Windows rendering, not synthetic browser
+workloads. None is verified fully functional: ten render partial content
+with script errors, two show only uninitialized placeholders, three are
+blank, three are HTTP-blocked, one renders an unverified broken layout,
+and one times out. These measured failures should drive next VM/DOM
+priorities ahead of nonblocking EventTarget conformance work.
+See [real-web report](https://github.com/Gerbesh/OPBrowser/blob/main/docs/REAL_WEB_BASELINE.md) and
+[dated screenshots](https://github.com/Gerbesh/OPBrowser/blob/main/docs/live_web/2026-10-15/REPORT.md).
+The probe does not replace an interactive CPU/wall-time profiler.
+
+## Current GC status (15 October 2026, G3 partial)
+
+Native Document now collects orphan node components and reuses slots with
+generation-checked identities. Live detached nodes, views, queries and pending
+callbacks preserve their native ancestors/descendants. Sweeps wait for parser
+completion and validated JS idle checkpoints; weak image/stylesheet/scroll
+cache keys are removed, and native allocation headroom can trigger collection.
+Native pauses and arena live/reserved counters are measured separately.
+Two 30-minute Windows Release synthetic DOM runs passed their correctness
+gate. The latest completed 83,777 JS/native sweeps, reclaimed 335,126
+native nodes and ended with 19 reserved DOM slots and zero failures.
+Private Commit stayed near 2.4 MB after warmup, with a +69,632-byte
+change between the early and late medians, not a zero-leak proof.
+The interactive pause-tail gate is not passed: six checkpoints exceeded
+16 ms, two exceeded 50 ms, and the worst took 448.18 ms. OS scheduling
+versus collector CPU time remains undiagnosed.
+This does not validate real pages, network/navigation or multi-tab GC.
+Broad real-navigation, network and multi-tab stability gates remain open.
+See [GC stress results](https://github.com/Gerbesh/OPBrowser/blob/main/docs/GC_STRESS_RESULTS.md).
+
+Long-session diagnostics now include Windows private committed bytes
+(`PROCESS_MEMORY_COUNTERS_EX.PrivateUsage`) alongside the working set.
+A standalone CSV analyzer checks per-second counter consistency and
+reports warmup-filtered memory medians and slopes. This distinction matters:
+Windows can trim the working set without the collector freeing anything.
+A loopback HTTP regression also confirms a delayed response from an old
+page cannot settle the next page's `fetch`, even when request IDs match.
+
+The page host also measures the combined stop-the-world checkpoint:
+JS collection, native DOM reclaim, VM native metadata pruning and page
+image/stylesheet/scroll-cache cleanup. A separate Engine API and stress
+probe export its last/worst wall pause and four-phase breakdown; parser
+sweeps are not counted as event-loop checkpoints. Navigation generations
+reject stale network responses even if a later page reuses the request ID.
+These results do not yet establish full real-network/multi-tab stability.
+
+The JS GC now attributes the worst automatic wall pause to root marking,
+weak side-table cleanup and arena sweeping, with >=16 ms and >=50 ms
+outlier counts in `JsGcTelemetry` and the stress probe. Such measurements
+cannot alone establish CPU cost versus Windows thread preemption.
+A composite `AbortSignal.any` owning a pending fetch survives 16
+intervening sweeps; abort frees its callback and rejects a late response.
+
+Native DOM binding now preserves detachment instead of re-rooting orphan
+wrappers. Element/text creation recovers its bounded staging quota after
+commit or collection; synthetic IDs are never reused. Native subtree links
+are canonical after binding, so retained detached children remain editable.
+
+Automatic GC now records every successful pause in a fixed-size histogram,
+exporting p50/p95/p99 bucket upper bounds. The timer and detached-DOM probe
+profiles also report authoritative native DOM slots. Native slots now recycle safely; short profiles verify bounded arenas but
+do not establish the complete long-session gate. See
+[GC stress results](https://github.com/Gerbesh/OPBrowser/blob/main/docs/GC_STRESS_RESULTS.md) for reproduction and limits.
 
 The VM uses generation-safe mark/sweep at idle browser checkpoints. Live
 EventTargets preserve their callbacks and listener AbortSignals, while an
