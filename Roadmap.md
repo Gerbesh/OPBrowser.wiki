@@ -1,8 +1,28 @@
 # Roadmap
 
+## Captured mouse selection in editable forms (22 October 2026)
+
+Completed: press-and-drag native text selection for text-like input and textarea fields, with live JavaScript UTF-16 selection ranges, backward selection, selection painting, pointer capture outside the viewport, and coalesced mouse movement through the render worker. Drag release no longer fires a spurious click/link action; normal clicks still work. Next: true form-control geometry and soft wrapping, grapheme/bidi cursor positioning, scrolling selections, clipboard and IME.
+
+## First-party form display for minimal HTML pages (21 October 2026)
+
+Fixed vanishing input/textarea control text and hit regions when the controls are the only painted children of the body or an ancestor block. Margin collapse now respects paintable controls while continuing to ignore hidden inputs. Verified real original layout, native click edit and JavaScript selection rendering without unrelated paragraphs. Remaining P0: proper form box geometry, drag selection, wrapping/scrolling, clipboard and IME.
+
+## First-party editable selection highlighting (20 October 2026)
+
+Done: blue/white glyph-repaint highlight for active native and script selections in focused input/textarea with Unicode-safe boundaries, password masking and explicit newline row support. Next: mouse drag selection, accurate atomic control box geometry, wrapping/scrolling and RTL/shaped glyph positioning, clipboard and IME.
+
+## Native form click-to-caret (20 October 2026)
+
+Implemented nearest-scalar mouse caret placement for text-like input and explicit textarea rows with live UTF-16 JS selection synchronization and Unicode-safe follow-on edits. P0 next: drag-to-select, exact real control boxes with text overflow/wrapping, clipboard, IME and bidirectional/grapheme cursor movement.
+
+## Native/DOM text selection bridge (20 October 2026)
+
+Implemented JS selectionStart/selectionEnd/selectionDirection and setSelectionRange for text-like controls, including UTF-16 emoji offsets and native editor synchronization. Next: drag-to-select, complete click placement, clipboard, IME composition, setRangeText, and full web selection behavior.
+
 ## Next steps following first editable HTML text controls (20 October 2026)
 
-Done: Unicode WM_CHAR including surrogate pairs, first-party input/textarea text editing, scalar-indexed caret/selection, deletion, Home/End/arrows/Ctrl+A, basic multiline Enter, noneditable restrictions, JS .value and cancelable beforeinput/input, native field outlines/caret, manual demo and tests. Highest P0: replace the provisional inline field painter with real atomic/replaced control box layout, selection highlight/click-to-caret, clipboard and text navigation, IME composition, horizontal text scroll/wrapped textarea, InputEvent.data/inputType/change, selectionStart/End and proper form submission. ECMAScript syntax/VM and modern website JS compatibility remain independent major gaps.
+Done: Unicode WM_CHAR including surrogate pairs, first-party input/textarea text editing, scalar-indexed caret/selection, deletion, Home/End/arrows/Ctrl+A, basic multiline Enter, noneditable restrictions, JS .value and cancelable beforeinput/input, native field outlines/caret, manual demo and tests. Highest P0: replace the provisional inline field painter with real atomic/replaced control box layout, selection highlight/drag-to-select, clipboard and text navigation, IME composition, horizontal text scroll/wrapped textarea, InputEvent.data/inputType/change, complete selection semantics and proper form submission. ECMAScript syntax/VM and modern website JS compatibility remain independent major gaps.
 
 ## Following programmatic DOM focus and blur (20 October 2026)
 
