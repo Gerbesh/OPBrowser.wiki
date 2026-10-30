@@ -1,5 +1,55 @@
 # JavaScript Engine
 
+## Array.prototype.map and filter: native VM subsets (30 October 2026)
+
+OPBrowser now exposes first-party Array.prototype.map and Array.prototype.filter. Each accepts a callable callback, optional thisArg, and invokes it with item, original index, and source array under the VM's existing call-depth/step budgets. Map produces a separate length-preserving sparse array; filter returns a new dense array of accepted original values. The original input is not changed by the builtin itself. Callback mutation is observed at later indexes, and callback exceptions propagate. Current compatibility is limited to first-party arrays and their own numeric slots (maximum 4096); generic array-like receivers, inherited indexes, Array species and proxies are not supported.
+
+A native YouTube Release diagnostic progressed from missing map, to missing filter, to missing sort. The page remains textless (13 executed/3 failed/27 skipped initial scripts); other missing APIs remain. This is not full YouTube support.
+
+## Canvas 2D initial native pixel implementation (26 October 2026)
+
+An original page-owned Canvas 2D context is now available from canvas.getContext('2d'), with stable per-canvas identity and a real bounded premultiplied BGRA backing surface. Supported operations are fillRect, clearRect and a restricted fillStyle (`#rrggbb` or select simple CSS color names); direct canvas.width and canvas.height are reflected and resizing resets the pixels. Engine and layout send this buffer through the project's own raster image paint path; timer drawings cause new frames even without HTML changes. Canvas is currently limited to eight contexts, max 1024 per axis and 262144 pixels each; unsupported Canvas operations such as paths, text measurement, images, getImageData and transforms are not claimed. No external engine is used.
+
+The native YouTube probe advanced from missing canvas.getContext to a non-callable map member but still has 3 top-level JavaScript failures and no visible text. This is not full YouTube support.
+
+## DOM Element and CustomEvent prototypes (26 October 2026)
+
+The original JS VM registers Element as a real DOM interface constructor (not directly constructible) with a prototype inheriting EventTarget.prototype; parsed and created DOM elements inherit it, so normal instance identity checks work. Event now exposes Event.prototype, and `new CustomEvent(type, options)` uses the existing native Event machinery with its own detail payload, bubbles/cancelable/composed flags and real dispatch/preventDefault semantics; CustomEvent.prototype inherits Event.prototype. The implementation remains a subset: DOM constructors/method prototypes are not fully standards-complete, and CanvasRenderingContext2D is not implemented.
+
+Native Release site diagnostics confirmed the original YouTube `Element.prototype` failure advanced to `getContext`, with no visual page-content success yet. Reddit's parsed body remains textless. No external JS/browser engine was introduced.
+
+## globalThis and native console logging (26 October 2026)
+
+globalThis now points to the real first-party Window object, with classic identifier lookup and local parameter shadowing. The original JavaScript VM now implements console.log/info/warn/error/debug as non-constructible methods whose output is retained as up to 64 bounded, drainable page-local records, 2048 UTF-8 bytes each. Web script messages are not printed to stderr or sent to a telemetry service. There is no existing DevTools console UI or complete object-inspection/formatting support.
+
+The original Release 20-site before/after samples improved Notion initial script failures 6 to 5 and removed MDN's missing-console exception. Pikabu remains 16 executed/0 failed/18 skipped. Modern pages are not visually/functionally certified, and YouTube/Reddit still have major rendering gaps.
+
+## Native XMLHttpRequest GET, Window global properties and window messages (26 October 2026)
+
+First-party JavaScript XMLHttpRequest provides an asynchronous same-origin GET subset backed by the existing original op_net request queue, not a mocked HTTP response. Supports open/send/setRequestHeader/getResponseHeader, real HTTP status/statusText/responseURL/responseText, limited text/JSON response types, readystatechange/load/error/abort/loadend callbacks, GC-safe pending closures, and document-relative URLs through native networking. Sync requests, POST, bodies, timeouts, credentials, full header enumeration and real streaming remain unsupported. A native HTTP 404 integration test verifies real headers and response body rendered into the HTML document.
+
+Classic script identifiers resolve new properties on window (and explicit top-level var bindings mirror to Window), fixing `window.s = element; s.type = ...`. DOM Node.parentElement now returns the actual parsed or staged parent element. Single top-level window aliases `parent`/`top` and provides queued postMessage to itself with default same-origin target, specific-origin comparison and bounded JSON-safe event data. There is no iframe communication or complete structured-clone algorithm; do not describe this as a full postMessage implementation.
+
+Native Pikabu now runs 16 initial scripts without JS errors (18 skipped, rendered_unverified), but 5-site rerun has other incomplete sites and no visual conformance acceptance. Larger script budget exposed seven disallowed external script URLs; conservative existing policy retained pending explicit third-party script security/privacy design.
+
+## First-party Date and Array/String.concat compatibility (26 October 2026)
+
+OPBrowser now implements Date.now, new Date with current/system milliseconds, epoch inputs, strict ISO UTC strings and bounded field arguments, Date.parse/UTC/getTime/valueOf/toISOString/toUTCString and UTC getters, and native Date.setMilliseconds/setUTCMilliseconds. It uses its own Rust Gregorian calendar math and GC-traced Date object state, without third-party JS. ISO/timezone-free inputs and local setters are UTC approximations until actual local-timezone semantics are developed; incomplete Date methods/locale formatting must not be presented as standards-complete. Arrays and strings now have native concat with bounded memory and array-hole preservation, but not all JavaScript exotic objects/species. Focused real Pikabu progressed from missing Date to missing setMilliseconds, then concat, then XMLHttpRequest; script result stays 10 executed/6 failed. Next architecture goal is genuine XHR based on original network and host event loop.
+
+## Browser DOM head, Element.append and in-memory document.cookie (26 October 2026)
+
+Real public Pikabu execution exposed missing `document.head`, an absent `Element.append()` method, and then missing `document.cookie`. The first-party native JS runtime now binds actual parser-built `<head>` to document.head, implements append with native DOM Node/text creation and staged DOM append operations, and gives document.cookie an initially empty value with bounded script-local name/value assignments. This is deliberately not a persistent/network cookie jar; the network loader does not send Cookie or retain Set-Cookie. New opt-in diagnostics report only bounded sanitized names of recent nullish member reads and method returns and warn that correlation is not proof of causation. Real Pikabu execution reached 10 successful and 6 failed initial scripts, then exposed the missing Date global. Full cookie RFC semantics and complete DOM compatibility remain pending.
+
+## Live-site-driven spread, destructuring, bind and forEach (26 October 2026)
+
+From a new original-engine Pikabu live diagnostic, OPBrowser's own lexer/parser/VM now handle object `...source` spread of owned enumerable fields and simple identifier array destructuring (`var [a,b] = array`, including classic for initializers), with bounded source sizes. Browser `self` is the same window object. First-party Function.prototype.bind captures this/partial arguments, supports normal/constructor calls, and keeps those references alive through original GC. Array.prototype.forEach invokes native JS callbacks on present array entries with index/array arguments and optional thisArg. Pikabu initial script stats improved 7 executed / 9 failed to 8 / 8, but the page remains incomplete.
+
+Limits: spread copying is delayed until object construction and is not fully correct when later object-literal expressions mutate spread sources; no complete iterator/nested/default/rest destructuring, generic Array.forEach, global Function constructor, or complete modern-site support. The JS call depth limit is reduced from 64 to 32 after a reproducible Windows stack overflow test, and the full workspace regression passes with that bound.
+
+## Real-site driven function defaults and Array.includes (26 October 2026)
+
+An anonymous full 20-site native browser sweep exposed specific Pikabu JavaScript failures. The original parser now accepts basic named function parameters with per-call default expressions, including `function loadAsyncScript(key, url, attrs = {})`, lowering them into guarded assignments only when the argument is undefined. The original VM now exposes `Array.prototype.includes` on actual arrays with SameValueZero comparisons, handling NaN, holes, and positive/negative fromIndex. Targeted unit regressions pass, and in a focused Release Pikabu sample initial scripts executed rose 5 to 7 while failures fell 11 to 9. The page still does not pass visually or functionally. Destructuring/default-arrow syntax, precise default-parameter Function.length, generic array-like includes and object spread remain incomplete.
+
 ## Native Windows Unicode copy, cut and paste (23 October 2026)
 
 The first-party HTML input/textarea editor now supports Ctrl+C, Ctrl+X and Ctrl+V without platform text-widget delegation. Keydown listeners run through the original JS runtime first, including preventDefault cancellation; selected ranges are mapped from JS UTF-16 offsets to Unicode scalars. Windows CF_UNICODETEXT transfers only text; native cut/paste route through existing beforeinput/input DOM mutation and selection synchronization. Passwords cannot be copied and readonly fields remain copy-only. HTML ClipboardEvents, custom clipboard MIME types, IME and undo/redo remain unsupported.

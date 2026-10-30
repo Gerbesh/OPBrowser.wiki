@@ -1,5 +1,43 @@
 # Current Project Status
 
+## Array callback progression on YouTube (30 October 2026)
+
+First-party bounded Array.prototype.map and Array.prototype.filter are implemented and tested. Native contextual Release on YouTube progressed from the original non-callable map to filter, then sort after both implementations. Initial scripts remain 13 executed/3 failed/27 skipped and the output has zero text primitives. Other blockers still include performance.timing.responseStart and a missing prototype. This is measured blocker progression, not a compatibility/visual pass. Next engineering work: real Array.sort, navigation timing and further DOM/script execution diagnostics.
+
+## Original Canvas 2D pixel path, live-site findings (26 October 2026)
+
+First-party Canvas 2D implements real, bounded BGRA pixel drawing for fillRect/clearRect and intrinsic dimensions in original JS/DOM runtime; the images pass through the original op_image -> op_layout -> op_paint path, with native repaint on timer-only changes. Pixel and timer integration regressions pass. This remains a small Canvas 2D subset, not spec-complete rendering or image/video support. In the focused native Release YouTube retest the former getContext error advanced to a member map call error; YouTube remains no_text_rendered at 13 executed / 3 failed / 27 skipped initial scripts. Reddit stays blank with 0 body-text characters.
+
+Full 20-site Release after Canvas: 3 rendered_unverified, 8 with JS errors, 9 empty/no-text/navigation/timeout. Pikabu could not be evaluated because original WinHTTP page navigation timed out after about 12 seconds (OS 12002), independently reproduced in one-site retry, whereas it had rendered in the prior sweep. Do not label a network timeout a JS/paint regression or a site pass. Previous source-of-truth counts 3/9/8 before globalThis/console, 4/8/8 after them and the Element/CustomEvent fixes; the earlier 3/10/7 and 4/9/7 totals were mistaken.
+
+## YouTube DOM interface progression, Reddit blank response (26 October 2026)
+
+Original anonymous YouTube and Reddit diagnostic with opt-in sanitized member context showed YouTube nullish property errors involving `performance.timing.responseStart`, `Element.prototype`, and `CustomEvent.prototype`, and Reddit with zero parsed body text and a single initial JS script. The original VM now exposes Event/Element/CustomEvent constructor-prototype chains; real DOM elements inherit from Element and custom events retain dispatchable Event behavior, options/detail and canceled semantics. A native VM regression passes. New YouTube Release now encounters unsupported `canvas.getContext` plus other bootstrap failures; still no visible text. Reddit remains blank. The complete 20-site regression retained all broad outcome categories (4 rendered_unverified, 8 with JS errors, 8 blank/textless/nav failures/timeout). Treat this as corrected API coverage, not a usable YouTube/Reddit implementation.
+
+## 20-site original native Release recheck: globalThis and console (26 October 2026)
+
+Original 20-site release baseline before and after first-party globalThis/console fixes is at ignored `artifacts/live_web/all-regression-next-2026-10-26/` and `artifacts/live_web/all-console-global-after-2026-10-26/`. Notion fell from 6 to 5 initial JS failures; MDN's missing-console failure cleared and moved to rendered_unverified. Across the 20 sites, the diagnostic counts changed from 3 to 4 rendered_unverified and from 9 to 8 rendered_with_js_errors; 8 blank/textless/navigation-failed/timeout categories were unchanged. Pikabu stayed 16 executed/0 failed/18 skipped. Rust workspace, Clippy, fmt and Win32 smoke pass. None is certified visually accurate, fully interactive, or standards-complete.
+
+## Pikabu initial-script zero-error checkpoint, native XHR and message events (26 October 2026)
+
+Measured real original Release Pikabu: **16 executed, 0 JS failed, 18 skipped** after fixing missing XMLHttpRequest, `window.s` bare identifier resolution, real DOM parentElement and queued one-argument postMessage. It is classified rendered_unverified, not a verified usable page. Standalone Windows native HTTP 404/XHR integration test confirms GET status, response header and response body reach the painted document. Full Rust tests, strict Clippy, native smoke pass. Additional compatibility work: same-origin-only external scripts, 11 scripts skipped by count cap, unsupported module types, visual text/layout, XHR non-GET and cross-window messaging. Canary cap=24 produced 17/7 executed/failed due to external script URL rejections, so original cap=16 remains.
+
+## Date and concat site-driven correction (26 October 2026)
+
+Implemented own bounded Date builtins and strict ISO UTC calendar, Date milliseconds setter, Array.prototype.concat and String.prototype.concat. Native Pikabu went from first missing Date to missing setMilliseconds, then concat, now XMLHttpRequest, while retaining 10 executed/6 failed JS initial scripts. Five undefined s references persist and the page remains visually unverified. Five-site rerun Google/YouTube/Reddit/Pikabu/DeviantArt unchanged in broad failure classification; full Rust workspace, Clippy, native Win32 smoke pass. Date locale/timezone behavior and XHR remain incomplete; no Chromium/WebView.
+
+## Native real DOM head/append and script cookie follow-up (26 October 2026)
+
+Original native Release Pikabu improved from 8 executed / 8 failed initial scripts to 9/7 after binding real document.head, then to 10/6 after Element.append(Node | string, ...). The remaining indexOf-on-null error was eliminated by exposing standards-shaped empty document.cookie plus bounded in-memory same-document string writes; no real HTTP cookie jar exists. Next missing global is Date and five downstream undefined s references remain; despite error progression, Pikabu remains rendered_with_js_errors. Focused real DOM/parser tests cover head identity, ordered append of mixed text and elements, and cookie read/write. Full visual/site compatibility is still open.
+
+## Pikabu execution frontier after original JavaScript follow-up (26 October 2026)
+
+Actual Release Pikabu initial JS counters: 7 scripts executed / 9 failed before; 8 executed / 8 failed after real object spread and identifier-array destructuring syntax support. Further first-party window.self, Function.prototype.bind and Array.prototype.forEach changes move the next diagnostic to null/undefined indexOf access but do not reduce the 8 failures. YouTube textless and Reddit blank statuses persist in five-site rerun; no site is certified visually usable. Original JS default call depth now 32 for Windows recursion stack safety; full tests and native smoke must remain green.
+
+## 20-site original-engine compatibility sweep (26 October 2026)
+
+All 20 anonymous manifest sites were rechecked in native Release. None is verified fully functional; YouTube and Twitch paint no text, Reddit/TikTok/X remain blank, Discord timed out, some public sites refused navigation, and other sites have JS errors or unverified layout. Directly reproed Pikabu failed parser defaults and a missing array includes method; original Rust JS work reduced its failed initial scripts 11 to 9 and raised executed scripts 5 to 7 in a new Release sample, without establishing visual acceptance. Remaining JS parsing, DOM access, script scheduling, renderer fidelity and site-response limitations continue to block modern compatibility.
+
 ## Textarea native wheel and clickable scrollbar track (24 October 2026)
 
 Win32 wheel over an unfocused or focused textarea now scrolls measured visual rows without altering the DOM caret or selection; input at a boundary chains to the existing nested/page scroll path. An original PaintCommand overlay draws a proportional track and thumb only for overflowing fields, and clicking the track changes the viewport without dispatching a DOM click. Native per-control scroll positions survive blur, and the wheel-scrolled focused view remains until editing resumes. Layout/engine and Win32 smoke tests pass. Thumb dragging/touch, wrapped Up/Down keyboard navigation, exact CSS padding and IME/BiDi/grapheme handling remain incomplete.
