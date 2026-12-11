@@ -1,5 +1,29 @@
 # Current Project Status
 
+Row flex main-axis auto margins now absorb remaining line space after flexible sizing, including RTL and row-reverse. Flex columns and full sizing remain open.
+
+
+Row Flexbox supports `row-reverse` and RTL-aware main-axis placement. Column direction, main-axis auto margins and full Flexbox compliance remain open.
+
+
+Row Flexbox now applies stable `order` before wrapping, without reordering the DOM. Positioned stacking-context ordering and column flex remain open.
+
+
+Row Flexbox supports reverse wrapping with cross-axis alignment and auto margins in the current horizontal writing mode. Column flex, baseline alignment and full Flexbox remain incomplete.
+
+
+Wrapped row Flexbox supports a bounded `align-content` subset, including distribution and default stretch within a definite-height container. Baseline, wrap-reverse, column direction and general Flexbox compliance remain open.
+
+
+Row Flexbox now supports a bounded cross-axis alignment subset, including start/end/center/stretch, per-item overrides and cross-axis auto margins. Multi-line `align-content`, baseline alignment and column direction remain open; no real-site visual acceptance is claimed.
+
+
+The performance clock for loaded documents starts before document loading, so fetch time is included. This does not yet provide `performance.timing.responseStart` or complete Navigation Timing.
+
+
+Native stable Array.prototype.sort is implemented for bounded first-party arrays, with sparse slots and comparator dispatch. Its impact on live sites has not been measured; the earlier YouTube result below remains historical.
+
+
 ## Array callback progression on YouTube (30 October 2026)
 
 First-party bounded Array.prototype.map and Array.prototype.filter are implemented and tested. Native contextual Release on YouTube progressed from the original non-callable map to filter, then sort after both implementations. Initial scripts remain 13 executed/3 failed/27 skipped and the output has zero text primitives. Other blockers still include performance.timing.responseStart and a missing prototype. This is measured blocker progression, not a compatibility/visual pass. Next engineering work: real Array.sort, navigation timing and further DOM/script execution diagnostics.

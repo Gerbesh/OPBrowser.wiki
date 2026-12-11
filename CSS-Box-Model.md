@@ -1,5 +1,35 @@
 # CSS Block Box Model
 
+## Flex row main-axis auto margins (14 November 2026)
+
+Horizontal auto margins on row flex items are zero while item sizes are resolved. Positive free space is then divided among auto margins on each line, before `justify-content`; physical left/right sides are respected under RTL and row-reverse. Tests cover wrapping, growth and overflow. Flex columns and full Flexbox remain incomplete.
+
+
+## Flex row direction (14 November 2026)
+
+Row flex supports `row` and `row-reverse`; the main-axis direction also follows `direction:ltr/rtl`. `justify-content` distinguishes flex-relative, inline and physical left/right values. Stable ordering and wrapping occur before positions are assigned. Column directions, main-axis auto margins, vertical writing modes and full Flexbox remain incomplete.
+
+
+## Flex item order (14 November 2026)
+
+Row flex items are stably sorted by integer `order` before line construction. Equal values retain their flattened tree order and anonymous text items have order zero; DOM child order does not change. Positioned stacking-context ordering and full flex-direction support are still incomplete.
+
+
+## Reverse flex wrapping (14 November 2026)
+
+Row flex containers support `flex-wrap:wrap-reverse`: lines progress upward while item order within a line is preserved. Flex-relative start/end and writing-mode start/end are distinguished for the supported horizontal writing mode, including line distribution and physical auto margins. Tests cover definite and natural heights and native pixels. Vertical writing modes, flex columns, baseline alignment and general Flexbox conformance remain open.
+
+
+## Flex line distribution (14 November 2026)
+
+Wrapped row flex containers with a definite height support `align-content` start/end/center, space-between/around/evenly and stretch. Layout first resolves flex widths, then measures and distributes line heights and applies individual alignment; row gaps remain separate. The default stretch expands lines and auto-height items. Negative free space uses the supported positional fallbacks. Wrap-reverse, baseline alignment, vertical writing modes and min/max-height-only cross sizing remain incomplete.
+
+
+## Flex row cross-axis alignment (14 November 2026)
+
+The original row flex layout supports `align-items` and `align-self` start/end/center/stretch and cross-axis auto margins. Auto-height stretch reflows elements while retaining their flexed width and respecting box sizing, margins, padding, borders and height limits. A definite-height nowrap container supplies its line height; wrapped lines currently use their natural heights. Baseline alignment, `align-content`, wrapped-line distribution in a definite-height container, column direction and complete flex sizing remain unimplemented. Native geometry and GDI pixel tests cover the supported subset.
+
+
 DOM img sizes now use computed width/height/min/max and box-sizing around intrinsic raster
 dimensions. HTML bounded size attributes supply hints before author cascade; CSS auto and
 global keywords override them. Percent widths use containing content width; font-relative
