@@ -5,6 +5,8 @@ and original ECMAScript engine.
 
 ## Start here
 
+- [Browse with tabs, search and bookmarks](https://github.com/Gerbesh/OPBrowser/wiki/Navigation)
+
 - [Current Status (verified metrics and missing features)](https://github.com/Gerbesh/OPBrowser/wiki/Current-Status)
 - [Project Overview](https://github.com/Gerbesh/OPBrowser/wiki/Project-Overview)
 - [Roadmap](https://github.com/Gerbesh/OPBrowser/wiki/Roadmap)
