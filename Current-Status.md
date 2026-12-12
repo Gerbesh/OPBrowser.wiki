@@ -1,5 +1,13 @@
 # Current Project Status
 
+## Forms and HTTP/3 on 12 December 2026
+
+[Named disclosures and forms](https://github.com/Gerbesh/OPBrowser/wiki/Navigation) work in the loopback PHP demo. The [protocol probe](https://github.com/Gerbesh/OPBrowser/wiki/Document-Source-Loading) observed HTTP/3 on Cloudflare, Google, YouTube and MDN and HTTP/2 on Habr and Pikabu. The [public site report](https://github.com/Gerbesh/OPBrowser/blob/main/docs/REAL_WEB_BASELINE.md) records incomplete rendering, script failures and a 403 from Reddit. Two HTML builds matched the same 194/200 static and 39/100 positioning references.
+
+## JavaScript selections on 12 December 2026
+
+The [three pinned selections](https://github.com/Gerbesh/OPBrowser/wiki/Compatibility-Strategy) passed 2,000/2,000, 91/91 and 289/289 without skips. The first measures syntax. The other two check execution and expected failures with the original harness. [JavaScript Engine](https://github.com/Gerbesh/OPBrowser/wiki/JavaScript-Engine) lists the limits.
+
 ## JavaScript and real-site retest (12 December 2026)
 
 Try the [interactive departures board](https://github.com/Gerbesh/OPBrowser/wiki/JavaScript-Engine). The engine now parses all five captured MDN modules. Four finished on the public page. The fifth hit the 50,000-instruction limit. YouTube ran 16 scripts without a recorded failure, skipped 27 and still showed placeholders. Pikabu displayed an article image. Habr displayed the article listing with seven script failures. Reddit returned HTTP 403 before parsing.
