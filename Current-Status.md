@@ -1,5 +1,9 @@
 # Current Project Status
 
+## CSS memory (12 December 2026)
+
+[Shared variable maps](https://github.com/Gerbesh/OPBrowser/wiki/CSS-Syntax-Foundation) reduce allocation on pages with large inherited themes. The [Release comparison](https://github.com/Gerbesh/OPBrowser/blob/main/docs/REAL_WEB_BASELINE.md) measured 56.1 MiB peak working set for GitHub Explore and 39.6 MiB for MDN with the memory change alone. These observations apply to the tested responses.
+
 ## Responsive screen styles (12 December 2026)
 
 The [media evaluator](https://github.com/Gerbesh/OPBrowser/wiki/CSS-Syntax-Foundation) supports range comparisons, initial font units, bounded calculations and a fixed desktop profile. Resizing applies cached conditional sheets and their profiles without a second CSS request. The [responsive navigation example](https://github.com/Gerbesh/OPBrowser/blob/main/examples/css/media-queries.html) switches at 768 CSS pixels. The [loader](https://github.com/Gerbesh/OPBrowser/wiki/Stylesheet-Loading) can try 20 distinct sheets within the existing 2 MiB text budget. In the [live comparison](https://github.com/Gerbesh/OPBrowser/blob/main/docs/REAL_WEB_BASELINE.md) GitHub Explore now shows its feed and sidebar. Navigation spacing is still wrong on GitHub and MDN.
