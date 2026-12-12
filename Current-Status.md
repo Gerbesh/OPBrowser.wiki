@@ -1,5 +1,9 @@
 # Current Project Status
 
+## Main menu layout and hidden content (12 December 2026)
+
+[Automatic navigation widths](https://github.com/Gerbesh/OPBrowser/wiki/CSS-Box-Model) include nested padding and inter-item gaps. [Hidden elements and calculated offsets](https://github.com/Gerbesh/OPBrowser/wiki/CSS-Syntax-Foundation) keep session notices and offscreen links out of the initial view. In the [latest comparison](https://github.com/Gerbesh/OPBrowser/blob/main/docs/REAL_WEB_BASELINE.md), GitHub Explore and MDN had distinct main menu labels. MDN breadcrumbs and external-link decorations remain incomplete.
+
 ## CSS memory (12 December 2026)
 
 [Shared variable maps](https://github.com/Gerbesh/OPBrowser/wiki/CSS-Syntax-Foundation) reduce allocation on pages with large inherited themes. The [Release comparison](https://github.com/Gerbesh/OPBrowser/blob/main/docs/REAL_WEB_BASELINE.md) measured 56.1 MiB peak working set for GitHub Explore and 39.6 MiB for MDN with the memory change alone. These observations apply to the tested responses.
