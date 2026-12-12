@@ -1,5 +1,11 @@
 # Current Project Status
 
+## Article images and browser scripts (12 December 2026)
+
+Pikabu showed the first post image on three of four loads. [Image priority and WebP](https://github.com/Gerbesh/OPBrowser/wiki/Image-Loading) help with fetching and decoding. [SVG sizing](https://github.com/Gerbesh/OPBrowser/wiki/CSS-Box-Model) keeps the image container open. The tall Habr capture showed an author avatar and article artwork. Some images and scripts still fail.
+
+The [module example](https://github.com/Gerbesh/OPBrowser/blob/main/examples/js/modules/index.html) runs three module bodies. MDN's five module entries still fail to parse. YouTube reached 15 executed scripts with one WeakMap error and 27 skipped scripts. The screen still shows placeholders. Reddit returned HTTP 403. See the [comparison](https://github.com/Gerbesh/OPBrowser/blob/main/docs/REAL_WEB_BASELINE.md) and [JavaScript support](https://github.com/Gerbesh/OPBrowser/wiki/JavaScript-Engine).
+
 ## Search icons, menus and public feeds (12 December 2026)
 
 The [field index](https://github.com/Gerbesh/OPBrowser/blob/main/examples/css/declarative-controls.html) demonstrates [scoped controls](https://github.com/Gerbesh/OPBrowser/wiki/CSS-Syntax-Foundation) and a focus-driven panel. The MDN header shows a search icon on compact and desktop layouts. The HTML menu fits on screen and Tab reaches its first link. The search dialog still requires unsupported scripts.
