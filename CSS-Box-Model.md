@@ -1,5 +1,17 @@
 # CSS Block Box Model
 
+## Panels inside flex items (12 December 2026)
+
+A menu tab can be a static flex item with a positioned menu bar as an ancestor. Its absolute panel now resolves left and right against the bar after flex sizing. A closer positioned ancestor keeps its own descendants. The [positioning tests](https://github.com/Gerbesh/OPBrowser/blob/main/crates/op_layout/tests/flex_positioned.rs) include nested items, fixed insets and clipped relative boxes. Direct absolute children of a flex container remain outside this change.
+
+For a reproducible snapshot, pass `--tab-count 1` through `--tab-count 16` to `live_site_probe`. It advances keyboard focus after the page settles and captures the resulting display without activating a link. The default takes the initial view.
+
+## Floating columns and clipped controls (12 December 2026)
+
+Normal flex items include their floating descendants in auto height. A 70% column beside a 30% column uses the full containing block as its percentage basis. A pair of half-width floats also fits an odd pixel width. When space runs out, the later float moves below the conflicting float.
+
+Nested flex, inline-flex, inline-block and inline-table boxes now carry overflow rectangles through placement. Collapsed filters with `max-height:0; overflow:hidden` no longer draw or receive pointer hits over the following content. The [layout tests](https://github.com/Gerbesh/OPBrowser/blob/main/crates/op_layout/tests/atomic_overflow.rs) include partial clips and scrolling.
+
 ## Grid navigation and automatic rows (12 December 2026)
 
 Open [Shoreline](https://github.com/Gerbesh/OPBrowser/blob/main/examples/css/grid-navigation.html) with the local browser.

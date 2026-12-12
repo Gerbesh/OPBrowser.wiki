@@ -1,5 +1,15 @@
 # Current Project Status
 
+## Search icons, menus and public feeds (12 December 2026)
+
+The [field index](https://github.com/Gerbesh/OPBrowser/blob/main/examples/css/declarative-controls.html) demonstrates [scoped controls](https://github.com/Gerbesh/OPBrowser/wiki/CSS-Syntax-Foundation) and a focus-driven panel. The MDN header shows a search icon on compact and desktop layouts. The HTML menu fits on screen and Tab reaches its first link. The search dialog still requires unsupported scripts.
+
+The [latest comparison](https://github.com/Gerbesh/OPBrowser/blob/main/docs/REAL_WEB_BASELINE.md) covers Pikabu, Habr, Reddit and YouTube. Both article feeds have visible content. Reddit returned HTTP 403. [Document response timing](https://github.com/Gerbesh/OPBrowser/wiki/JavaScript-Engine) removed one YouTube script failure, but the viewport still contains only placeholders.
+
+## Article feeds (12 December 2026)
+
+[Flex items and floats](https://github.com/Gerbesh/OPBrowser/wiki/CSS-Box-Model) keep the Pikabu article column inside the visible page. [Later stylesheets](https://github.com/Gerbesh/OPBrowser/wiki/Stylesheet-Loading) provide the Habr theme. Hidden filters stay clipped when a flex item moves. The [live report](https://github.com/Gerbesh/OPBrowser/blob/main/docs/REAL_WEB_BASELINE.md) records remaining problems and the cost of processing additional rules.
+
 ## Responsive grid navigation (12 December 2026)
 
 [Block grid layout](https://github.com/Gerbesh/OPBrowser/wiki/CSS-Box-Model) supports explicit columns and automatic rows. The [MDN comparison](https://github.com/Gerbesh/OPBrowser/blob/main/docs/REAL_WEB_BASELINE.md) shows the logo and desktop links on the same line and a compact menu button clear of the breadcrumbs on narrower screens. Local tests verify SVG and text link activation, including nested flex links after resizing. Explicit row tracks and arbitrary placement remain open.
@@ -18,7 +28,7 @@
 
 ## Responsive screen styles (12 December 2026)
 
-The [media evaluator](https://github.com/Gerbesh/OPBrowser/wiki/CSS-Syntax-Foundation) supports range comparisons, initial font units, bounded calculations and a fixed desktop profile. Resizing applies cached conditional sheets and their profiles without a second CSS request. The [responsive navigation example](https://github.com/Gerbesh/OPBrowser/blob/main/examples/css/media-queries.html) switches at 768 CSS pixels. The [loader](https://github.com/Gerbesh/OPBrowser/wiki/Stylesheet-Loading) can try 20 distinct sheets within the existing 2 MiB text budget. In the [live comparison](https://github.com/Gerbesh/OPBrowser/blob/main/docs/REAL_WEB_BASELINE.md) GitHub Explore now shows its feed and sidebar. Navigation spacing is still wrong on GitHub and MDN.
+The [media evaluator](https://github.com/Gerbesh/OPBrowser/wiki/CSS-Syntax-Foundation) supports range comparisons, initial font units, bounded calculations and a fixed desktop profile. Resizing applies cached conditional sheets and their profiles without a second CSS request. The [responsive navigation example](https://github.com/Gerbesh/OPBrowser/blob/main/examples/css/media-queries.html) switches at 768 CSS pixels. The [loader](https://github.com/Gerbesh/OPBrowser/wiki/Stylesheet-Loading) can try 48 distinct sheets within the existing 2 MiB text budget. In the [live comparison](https://github.com/Gerbesh/OPBrowser/blob/main/docs/REAL_WEB_BASELINE.md) GitHub Explore now shows its feed and sidebar. Navigation spacing is still wrong on GitHub and MDN.
 
 ## Flexbox in horizontal writing mode (12 December 2026)
 
